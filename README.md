@@ -3,7 +3,7 @@
 **An open model that recognises the 26 letters of the French Sign Language (LSF) alphabet from a webcam, in the browser.**
 To our knowledge, it is the first open model for the LSF alphabet.
 
-**Try it:** [live demo](https://codeeliott.github.io/lsf-alphabet/demo/). Sign a letter in front of your camera. Your video never leaves your browser.
+**Try it:** [live demo](https://codeeliott.github.io/lsf-alphabet/demo/). Model on Hugging Face: [CodeEliott/lsf-alphabet](https://huggingface.co/CodeEliott/lsf-alphabet). Sign a letter in front of your camera. Your video never leaves your browser.
 
 Made by Eliott Montagnon and Leonardo, first-year students at CentraleSupélec.
 
