@@ -53,7 +53,7 @@ function show(p) {
   const top = model.letters.map((l, i) => [l, p[i]]).sort((a, b) => b[1] - a[1]).slice(0, 3);
   $("letter").textContent = top[0][0].toUpperCase();
   $("sure").textContent = top[0][1] > 0.6 ? "sûr" : top[0][1] > 0.35 ? "plutôt" : "hésite";
-  $("bars").innerHTML = top.map(([l, v]) => `<div class="bar"><span>${l.toUpperCase()}</span><i style="width:${Math.round(v * 200)}px"></i>${Math.round(v * 100)}%</div>`).join("");
+  $("bars").innerHTML = top.map(([l, v]) => `<div class="bar"><span>${l.toUpperCase()}</span><span class="track"><i style="width:${Math.round(v * 100)}%"></i></span><b>${Math.round(v * 100)}%</b></div>`).join("");
 }
 
 async function start() {
@@ -62,6 +62,7 @@ async function start() {
   const video = $("video");
   video.srcObject = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: 640, height: 480 } });
   await video.play();
+  $("idle")?.remove();   // the drawing that waits for the camera
   const vision = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
   const tracker = await HandLandmarker.createFromOptions(vision, { runningMode: "VIDEO", numHands: 2,
     baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task" } });
